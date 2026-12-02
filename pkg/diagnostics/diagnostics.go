@@ -25,6 +25,9 @@ func Cmd() *cobra.Command {
 		CmdDbDump(),
 		CmdAnalyze(),
 		CmdReport(),
+		CmdDbStatPrepare(),
+		CmdDbStat(),
+		CmdIntCheck(),
 	)
 	return cmd
 }
@@ -53,6 +56,29 @@ func CmdDbDump() *cobra.Command {
 	}
 	cmd.Flags().String("dir", "", "collect db dump file into destination directory")
 	cmd.Flags().String("dump-from", "primary", "specifies the database type from which to collect the dump. Valid options are 'primary' and 'replica' (default: 'primary')")
+	return cmd
+}
+
+// CmdDbStatPrepare returns a CLI command
+func CmdDbStatPrepare() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "db-stat-prepare",
+		Short: "Prepare db stat data",
+		Run:   RunDBStatPrepare,
+		Args:  cobra.NoArgs,
+	}
+	return cmd
+}
+
+// CmdDbStat returns a CLI command
+func CmdDbStat() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "db-stat",
+		Short: "Collect db statdata and delete the extension",
+		Run:   RunDBStat,
+		Args:  cobra.NoArgs,
+	}
+	cmd.Flags().String("dir", "", "collect db dump file into destination directory")
 	return cmd
 }
 
@@ -145,5 +171,19 @@ func CmdDiagnoseDeprecated() *cobra.Command {
 	cmd.Flags().String("dir", "", "collect noobaa diagnose tar file into destination directory")
 	cmd.Flags().Bool("db-dump", false, "collect db dump in addition to diagnostics")
 	cmd.Flags().String("dump-from", "primary", "specifies the database type from which to collect the dump. Valid options are 'primary' and 'replica' (default: 'primary')")
+	return cmd
+}
+
+func CmdIntCheck() *cobra.Command {
+	cmd := &cobra.Command{
+		Use:   "int-check",
+		Short: "Run db integrity check",
+		Run:   RunIntCheck,
+		Args:  cobra.NoArgs,
+	}
+
+	cmd.Flags().String("kubeconfig", "", "kubeconfig path")
+	cmd.Flags().Bool("dump-data-map", false, "if set to true will dump a json object with a full map of object metadata")
+	cmd.Flags().String("dir", "", "dump dir path")
 	return cmd
 }
